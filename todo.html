@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>To-Do App</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: linear-gradient(135deg, #43e97b, #38f9d7);
+    text-align: center;
+    padding: 50px;
+}
+
+.container {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    width: 350px;
+    margin: auto;
+}
+
+input, button {
+    padding: 10px;
+    margin: 5px;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+li {
+    background: #f1f1f1;
+    margin: 5px 0;
+    padding: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.completed {
+    text-decoration: line-through;
+    color: gray;
+}
+
+button {
+    cursor: pointer;
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>📝 To-Do App</h2>
+
+    <input type="text" id="taskInput" placeholder="Enter task">
+    <input type="datetime-local" id="taskTime">
+    <br>
+    <button onclick="addTask()">Add Task</button>
+
+    <ul id="taskList"></ul>
+</div>
+
+<script>
+function addTask() {
+    let text = document.getElementById("taskInput").value;
+    let time = document.getElementById("taskTime").value;
+
+    if (text === "") {
+        alert("Enter task");
+        return;
+    }
+
+    let li = document.createElement("li");
+
+    li.innerHTML = `
+        <span onclick="toggleComplete(this)">
+            ${text} <br><small>${time}</small>
+        </span>
+        <div>
+            <button onclick="editTask(this)">Edit</button>
+            <button onclick="deleteTask(this)">Delete</button>
+        </div>
+    `;
+
+    document.getElementById("taskList").appendChild(li);
+
+    document.getElementById("taskInput").value = "";
+    document.getElementById("taskTime").value = "";
+}
+
+function toggleComplete(el) {
+    el.classList.toggle("completed");
+}
+
+function deleteTask(btn) {
+    btn.parentElement.parentElement.remove();
+}
+
+function editTask(btn) {
+    let li = btn.parentElement.parentElement;
+    let span = li.querySelector("span");
+
+    let newTask = prompt("Edit task:", span.innerText);
+    if (newTask !== null) {
+        span.innerText = newTask;
+    }
+}
+</script>
+
+</body>
+</html>
